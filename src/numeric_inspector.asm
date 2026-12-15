@@ -17,7 +17,14 @@ section .bss
     copy_qword      resq 1
     copy_first      resq 1
     copy_second     resq 1
-
+    
+    res_add         resq 1
+    res_sub         resq 1
+    res_imul        resq 1
+    res_div_quot    resq 1
+    res_div_rem     resq 1
+    res_signed_add  resq 1
+    
 section .text
     global main
 
@@ -39,6 +46,34 @@ main:
     mov [copy_qword], rdx
     mov [copy_first], rsi
     mov [copy_second], rdi
+
+    ;Addition
+    mov rax, [first_number]
+    add rax, [second_number]
+    mov [res_add], rax
+
+    ;Subtraction
+    mov rax, [first_number]
+    sub rax, [second_number]
+    mov [res_sub], rax
+
+    ;Multiplication of (125 * 8 = 1000)
+    mov rax, [first_number]
+    imul rax, [second_number]
+    mov [res_imul], rax
+
+    ;Unsigned Division: 125/8
+    xor rdx, rdx                        
+    mov rax, [first_number]             
+    mov rbx, [second_number]            
+    div rbx                             
+    mov [res_div_quot], rax
+    mov [res_div_rem], rdx
+
+    ;Signed Addition
+    mov rax, [signed_number]
+    add rax, [second_number]
+    mov [res_signed_add], rax
 
     xor eax, eax
     ret
